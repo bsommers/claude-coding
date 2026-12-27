@@ -20,7 +20,7 @@ The engine removes ANTHROPIC_API_KEY and ANTHROPIC_AUTH_TOKEN from the session's
 Install the runner extra, then sign in.
 
 ```sh
-uv tool install --reinstall 'claude-harness[runner] @ https://github.com/nonont1010/claude-coding/releases/download/v1.0.0/claude_harness-1.0.0-py3-none-any.whl'
+uv tool install --reinstall 'claude-harness[runner] @ https://github.com/bsommers/claude-coding/releases/download/v1.0.0/claude_harness-1.0.0-py3-none-any.whl'
 ant auth login        # or set ANTHROPIC_API_KEY from your secret manager
 ```
 

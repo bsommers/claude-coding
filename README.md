@@ -5,7 +5,7 @@ Turn a requirement into a tested milestone with a record another engineer, or an
 Python 3.11+ runs the core offline with no dependencies. Install for your account with [uv](https://docs.astral.sh/uv/).
 
 ```sh
-uv tool install https://github.com/nonont1010/claude-coding/releases/download/v1.0.0/claude_harness-1.0.0-py3-none-any.whl
+uv tool install https://github.com/bsommers/claude-coding/releases/download/v1.0.0/claude_harness-1.0.0-py3-none-any.whl
 ```
 
 For a **system-wide installation** on Linux or macOS, run `make install-system` from this checkout. See [installation options](INSTALL.md) for prerequisites, upgrades and offline setup.
