@@ -224,3 +224,16 @@ class SubscriptionEngine(unittest.TestCase):
             )
         self.assertEqual(out["report"], "ok")
         self.assertEqual(out["tokens"]["output"], 4)
+
+    def test_run_environment(self):
+        from claude_harness.execution import engine_task
+
+        for mode in ["propose", "isolated", "direct"]:
+            task = engine_task({}, "M01", ["src/app.py"], mode)
+            env = task.split("<run_environment>")[1].split("</run_environment>")[0]
+            self.assertIn("docs/STATE.md", env)
+            self.assertEqual("no shell" in env, mode == "propose")
+            self.assertEqual(
+                "claude-harness verify --milestone M01" in env, mode != "propose"
+            )
+            self.assertTrue(task.rstrip().endswith("</task>"))

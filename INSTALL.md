@@ -7,7 +7,7 @@ Choose one installation method. Both expose the same command without environment
 Install the published wheel directly. No Git checkout is needed.
 
 ```sh
-uv tool install https://github.com/bsommers/claude-coding/releases/download/v1.0.0/claude_harness-1.0.0-py3-none-any.whl
+uv tool install https://github.com/bsommers/claude-coding/releases/download/v1.0.1/claude_harness-1.0.1-py3-none-any.whl
 claude-harness --help
 ```
 
@@ -28,15 +28,15 @@ For a writable custom prefix without sudo, run `make install-system SUDO= PREFIX
 
 ## Offline and pip installation
 
-Download the [release wheel](https://github.com/bsommers/claude-coding/releases/tag/v1.0.0) or build one with `python3 -m pip wheel --no-deps . -w wheels` on a connected machine. Transfer the wheel to the target. Choose one of the following commands in the wheel directory. The shared option also needs the installer script from this checkout and a Python with bundled pip support.
+Download the [release wheel](https://github.com/bsommers/claude-coding/releases/tag/v1.0.1) or build one with `python3 -m pip wheel --no-deps . -w wheels` on a connected machine. Transfer the wheel to the target. Choose one of the following commands in the wheel directory. The shared option also needs the installer script from this checkout and a Python with bundled pip support.
 
 ```sh
-uv tool install --offline ./claude_harness-1.0.0-py3-none-any.whl
+uv tool install --offline ./claude_harness-1.0.1-py3-none-any.whl
 # Alternatively, for a shared installation
-sudo /path/to/scripts/install-system.sh ./claude_harness-1.0.0-py3-none-any.whl
+sudo /path/to/scripts/install-system.sh ./claude_harness-1.0.1-py3-none-any.whl
 ```
 
-For conventional pip installation in an activated virtual environment, use `python -m pip install ./claude_harness-1.0.0-py3-none-any.whl` or `python -m pip install .` from a clone.
+For conventional pip installation in an activated virtual environment, use `python -m pip install ./claude_harness-1.0.1-py3-none-any.whl` or `python -m pip install .` from a clone.
 
 ## Verify the installation
 

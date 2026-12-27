@@ -68,10 +68,28 @@ def engine_task(milestone, key, names, mode):
         "repair failures. Edits are applied to the real repository only if "
         "every required check passes.",
     }[mode]
+    commands = {
+        "propose": "You have no shell in this run. The host runs the checks "
+        "after you finish, so do not try to run any command.",
+        "isolated": f"The only command you can run is `claude-harness verify "
+        f"--milestone {key}`. Other commands are denied.",
+        "direct": f"The only command you can run is `claude-harness verify "
+        f"--milestone {key}`. Other commands are denied.",
+    }[mode]
+    environment = (
+        "<run_environment>\n"
+        "This is a harness-controlled run in a disposable copy of the project. "
+        "It overrides any workflow step that conflicts with it. "
+        f"{commands} The host handles status, baseline, evidence records and "
+        "docs/STATE.md. Instead of editing STATE.md, end your report with the "
+        "entry you would add to it.\n"
+        "</run_environment>\n"
+    )
     return clean(
         f'<milestone id="{key}">\n{json.dumps(milestone, indent=2)}\n</milestone>\n'
         f"<authorized_files>\n{listed}\n</authorized_files>\n"
-        "<task>\nImplement this milestone in the current directory. Edit only the "
+        + environment
+        + "<task>\nImplement this milestone in the current directory. Edit only the "
         "authorized files; a change to any other file fails the whole run, so "
         "report needed changes elsewhere instead of making them. "
         f"{steps}\n</task>"
