@@ -1,0 +1,4 @@
+[checks.unit]
+command = ["uv","run","--locked","python","-m","unittest","discover","-s","tests"]
+required = true
+timeout_seconds = 120

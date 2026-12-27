@@ -1,0 +1,13 @@
+[project]
+name = PROJECT_NAME
+
+[checks.structure]
+command = ["@validate"]
+required = true
+
+[runner]
+# claude-code uses your Claude subscription through headless Claude Code.
+# api uses the Messages API and bills a Console organization.
+engine = "claude-code"
+model = "claude-opus-5-5"
+max_turns = 8

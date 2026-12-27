@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(claude-harness status)",
+      "Bash(claude-harness recover)",
+      "Bash(claude-harness report)",
+      "Bash(claude-harness validate:*)",
+      "Bash(claude-harness verify:*)",
+      "Bash(claude-harness prompt:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./credentials/**)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Bash(git push:*)",
+      "Bash(claude-harness run:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v claude-harness >/dev/null && claude-harness recover 2>&1 | head -c 6000 || true"
+          }
+        ]
+      }
+    ]
+  }
+}

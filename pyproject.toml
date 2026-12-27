@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-harness"
+version = "1.0.0"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+description = "Evidence-driven engineering workflows for Claude Code and the Claude API"
+readme = "README.md"
+
+[project.scripts]
+claude-harness = "claude_harness.cli:main"
+
+[tool.setuptools.package-data]
+claude_harness = ["templates/**/*", "prompts/*"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]
+
+[project.optional-dependencies]
+runner = ["anthropic>=1.0"]
+dev = ["ruff>=0.9","mypy>=1.14"]
